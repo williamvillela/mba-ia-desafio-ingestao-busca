@@ -25,5 +25,9 @@ PERGUNTA DO USUÁRIO:
 RESPONDA A "PERGUNTA DO USUÁRIO"
 """
 
-def search_prompt(question=None):
-    pass
+def search_prompt(question, store):
+  results = store.similarity_search_with_score(question, k=10)
+  if not results:
+    return None
+  context = "\n\n".join(doc.page_content for doc, _ in results)
+  return PROMPT_TEMPLATE.format(contexto=context, pergunta=question)

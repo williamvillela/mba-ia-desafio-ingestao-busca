@@ -153,3 +153,17 @@ python src/chat.py
 ## Entregável
 
 Repositório público no GitHub contendo todo o código-fonte e README com instruções claras de execução do projeto.
+
+## Execução com Gemini
+
+Use Python 3.11 ou superior.
+
+Na raiz do repositório, crie e ative o ambiente virtual: `python3.11 -m venv venv` e `source venv/bin/activate`.
+
+Instale as dependências com `pip install -r requirements.txt`. Copie `.env.example` para `.env` com `cp .env.example .env` e preencha `GOOGLE_API_KEY` no arquivo local. Não versionar a chave.
+
+Os modelos, o caminho do PDF, a URL do banco e o nome da coleção são configuráveis no `.env`. Os valores de banco no exemplo correspondem ao Docker Compose fornecido. Execute os comandos a partir da raiz do projeto.
+
+Inicie o banco com `docker compose up -d`, aguarde o PostgreSQL ficar pronto e execute `python src/ingest.py`. Depois, execute `python src/chat.py`; digite perguntas ou `sair` para encerrar.
+
+A ingestão adiciona chunks à coleção. Executá-la novamente na mesma coleção pode duplicar dados. Para trocar o PDF ou modelo de embeddings, use uma coleção nova e faça a ingestão novamente.
